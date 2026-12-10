@@ -21,6 +21,7 @@
     font-family: var(--font-inter), sans-serif;
     line-height: 1.65;
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
@@ -63,4 +64,85 @@
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
     background: #85878B;
   }
+}
+
+/* Light Theme Overrides (Applied ONLY when switched to Light mode) */
+html.light {
+  color-scheme: light;
+}
+
+html.light body {
+  background-color: #F8F9FA !important;
+  color: #111315 !important;
+}
+
+html.light .bg-dark {
+  background-color: #F8F9FA !important;
+}
+
+html.light .bg-surface-1 {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+html.light .bg-surface-2 {
+  background-color: #F1F3F5 !important;
+}
+
+html.light .bg-surface-3 {
+  background-color: #E9ECEF !important;
+}
+
+html.light .text-light {
+  color: #111315 !important;
+}
+
+html.light .text-light-dim {
+  color: #343A40 !important;
+}
+
+html.light .text-muted {
+  color: #6C757D !important;
+}
+
+html.light .border-borderSubtle {
+  border-color: rgba(17, 19, 21, 0.09) !important;
+}
+
+html.light .border-borderHover {
+  border-color: rgba(59, 91, 219, 0.35) !important;
+}
+
+html.light .text-accent {
+  color: #3B5BDB !important;
+}
+
+html.light .bg-accent {
+  background-color: #3B5BDB !important;
+  color: #FFFFFF !important;
+}
+
+html.light .text-mint {
+  color: #0CA678 !important;
+}
+
+html.light .bg-mint {
+  background-color: #0CA678 !important;
+}
+
+html.light .glass-surface {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(17, 19, 21, 0.09) !important;
+}
+
+html.light .text-gradient {
+  background: linear-gradient(135deg, #111315 0%, #3B5BDB 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html.light .text-gradient-dual {
+  background: linear-gradient(90deg, #3B5BDB 0%, #0CA678 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
 }

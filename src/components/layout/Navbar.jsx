@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { personalInfo } from '@/data/portfolioData';
 import { Menu, X, FileText, ArrowUpRight } from 'lucide-react';
+import ThemeToggle from '@/components/ui/ThemeToggle';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -46,7 +47,7 @@ export default function Navbar() {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
         isScrolled 
-          ? 'h-[70px] bg-dark-100/80 backdrop-blur-xl border-borderSubtle shadow-[0_10px_30px_rgba(0,0,0,0.5)]' 
+          ? 'h-[70px] bg-dark-100/80 backdrop-blur-xl border-borderSubtle shadow-[0_10px_30px_rgba(0,0,0,0.3)]' 
           : 'h-[76px] bg-transparent border-transparent'
       }`}
     >
@@ -67,12 +68,12 @@ export default function Navbar() {
         </Link>
 
         {/* Live Availability Pill */}
-        <div className="hidden md:inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-mint/10 border border-mint/25 text-mint font-mono text-xs font-medium">
+        <div className="hidden xl:inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-mint/10 border border-mint/25 text-mint font-mono text-xs font-medium">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-mint opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-mint"></span>
           </span>
-          <span>NIC / MeitY Experienced</span>
+          <span>NIC (MeitY) Experienced</span>
         </div>
 
         {/* Desktop Navigation Links */}
@@ -91,8 +92,11 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-3">
+        {/* Action Buttons & Theme Toggle */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          {/* Theme Toggle Button */}
+          <ThemeToggle />
+
           <a
             href={personalInfo.resumeUrl}
             target="_blank"
@@ -131,12 +135,16 @@ export default function Navbar() {
           mobileMenuOpen ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none -translate-y-4'
         }`}
       >
-        <div className="flex items-center gap-2 p-3 rounded-lg bg-surface-1 border border-borderSubtle font-mono text-xs text-mint">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-mint opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-mint"></span>
-          </span>
-          <span>Based in Raipur, CG • Available for Roles</span>
+        <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-surface-1 border border-borderSubtle font-mono text-xs text-mint">
+          <div className="flex items-center gap-2">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-mint opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-mint"></span>
+            </span>
+            <span>Raipur, CG • Available</span>
+          </div>
+          {/* Mobile Theme Switcher */}
+          <ThemeToggle showLabel />
         </div>
 
         <nav className="flex flex-col gap-3 my-auto py-6" aria-label="Mobile Navigation">
