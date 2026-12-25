@@ -121,12 +121,31 @@
 
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
 import { educationData, certificationsData } from '@/data/portfolioData';
-import { GraduationCap, Award, Calendar, MapPin, CheckCircle, Sparkles } from 'lucide-react';
+import { GraduationCap, BadgeCheck, Calendar, MapPin, Sparkles, ExternalLink } from 'lucide-react';
 
 export default function Education() {
+  const [selectedCert, setSelectedCert] = useState(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedCert(null);
+    };
+
+    if (selectedCert) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedCert]);
+
   return (
     <section className="py-24 sm:py-28 relative overflow-hidden" id="education">
       {/* Ambient background glows */}
@@ -157,7 +176,7 @@ export default function Education() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-start">
+        <div className="flex flex-col gap-16">
           {/* Left Column: Formal Degrees */}
           <div>
             <div className="flex items-center gap-3 mb-8 pb-4 border-b border-borderSubtle">
@@ -223,67 +242,159 @@ export default function Education() {
             </div>
           </div>
 
-          {/* Right Column: Certifications */}
+          {/* Certifications Section (Below Education) */}
           <div>
             <div className="flex items-center gap-3 mb-8 pb-4 border-b border-borderSubtle">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint/15 border border-mint/25">
-                <Award size={20} className="text-mint" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 border border-accent/25">
+                <BadgeCheck size={22} className="text-accent" />
               </div>
-              <h3 className="font-headline text-xl font-bold text-light tracking-tight">
-                Professional Certifications
+              <h3 className="font-headline text-2xl sm:text-3xl font-bold text-light tracking-tight">
+                Certifications
               </h3>
-              <span className="ml-auto font-mono text-xs text-mint bg-mint/15 px-2.5 py-1 rounded-full">
+              <span className="ml-auto font-mono text-xs text-accent bg-accent/15 px-2.5 py-1 rounded-full">
                 {String(certificationsData.length).padStart(2, '0')}
               </span>
             </div>
 
-            <div className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
               {certificationsData.map((cert, idx) => (
-                <motion.div
+                <motion.button
                   key={cert.id}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  type="button"
+                  onClick={() => setSelectedCert(cert)}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: idx * 0.1 }}
-                  className="group relative overflow-hidden bg-gradient-to-br from-surface-1 to-surface-1/60 border border-borderSubtle border-l-4 border-l-mint rounded-2xl p-6 sm:p-8 hover:border-borderHover hover:border-l-mint hover:-translate-y-1 hover:shadow-2xl transition-all duration-300"
+                  transition={{ duration: 0.4, delay: idx * 0.08 }}
+                  aria-label={`View ${cert.title} certificate`}
+                  className="group text-left bg-surface-1 border border-borderSubtle rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:border-borderHover hover:-translate-y-1 hover:shadow-lg dark:hover:shadow-[0_14px_32px_rgba(0,0,0,0.45),0_0_24px_rgba(166,184,255,0.12)] focus:outline-none focus:ring-2 focus:ring-accent/60 transition-all duration-300"
                 >
-                  {/* Corner glow */}
-                  <div className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-mint/10 blur-2xl group-hover:bg-mint/20 transition-colors" />
-
-                  {/* Big faded index number */}
-                  <span className="pointer-events-none absolute top-3 right-5 font-headline text-6xl font-extrabold text-light/5 select-none">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-
-                  <div className="relative">
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <div className="font-mono text-xs text-mint uppercase tracking-wider font-semibold">
-                        {cert.issuer}
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[0.72rem] text-muted bg-surface-1 border border-borderSubtle px-2.5 py-0.5 rounded-full">
-                        <Calendar size={11} />
-                        {cert.date}
+                  {/* Certificate Image Thumbnail */}
+                  <div className="relative w-full aspect-[4/3] bg-white flex items-center justify-center overflow-hidden">
+                    {cert.image ? (
+                      <>
+                        <Image
+                          src={cert.image}
+                          alt={cert.title}
+                          fill
+                          unoptimized
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                        <div className="absolute inset-0 bg-dark/0 group-hover:bg-dark/25 transition-colors duration-300 flex items-center justify-center">
+                          <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-3.5 py-1.5 rounded-full bg-dark/85 text-light font-mono text-[0.7rem] font-medium backdrop-blur-sm shadow-lg">
+                            {cert.fileType === 'pdf' ? 'View PDF' : 'View Image'}
+                          </span>
+                        </div>
+                      </>
+                    ) : (
+                      <span className="text-xs sm:text-sm font-medium text-[#475569] select-none">
+                        Certificate image
                       </span>
-                    </div>
+                    )}
+                  </div>
 
-                    <h4 className="font-headline text-lg font-bold text-light mb-2 leading-snug">
+                  {/* Certificate Details */}
+                  <div className="p-5 flex flex-col flex-grow justify-between gap-2 w-full">
+                    <h4 className="font-headline text-[0.98rem] font-bold text-light group-hover:text-accent transition-colors leading-snug">
                       {cert.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-muted leading-relaxed mb-5">
-                      {cert.description}
-                    </p>
-
-                    <div className="inline-flex items-center gap-1.5 font-mono text-xs text-mint bg-mint/10 border border-mint/20 px-3 py-1 rounded-full">
-                      <CheckCircle size={14} />
-                      <span>Verified Credential</span>
-                    </div>
+                    <span className="font-mono text-xs text-accent font-medium">
+                      {cert.date}
+                    </span>
                   </div>
-                </motion.div>
+                </motion.button>
               ))}
             </div>
           </div>
         </div>
       </div>
+
+      {/* Certificate Preview Modal */}
+      <AnimatePresence>
+        {selectedCert && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 bg-dark/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+            onClick={() => setSelectedCert(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedCert.title}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              className="w-full max-w-4xl max-h-[90vh] bg-surface-1 border border-borderSubtle rounded-2xl overflow-hidden flex flex-col shadow-[0_25px_70px_rgba(0,0,0,0.75)]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="px-5 py-4 sm:px-6 border-b border-borderSubtle flex items-start sm:items-center justify-between gap-4 bg-surface-1">
+                <div className="min-w-0">
+                  <h4 className="font-headline text-base sm:text-lg font-bold text-light leading-tight truncate">
+                    {selectedCert.title}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-muted mt-0.5 truncate">
+                    {[
+                      selectedCert.issuer,
+                      selectedCert.credentialId ? `Credential ID: ${selectedCert.credentialId}` : null,
+                      selectedCert.date,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={encodeURI(selectedCert.file)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-borderSubtle text-xs sm:text-sm font-medium text-light-dim hover:text-accent hover:border-borderHover hover:bg-surface-2 transition-colors"
+                    title={selectedCert.fileType === 'pdf' ? 'Open PDF in new tab' : 'Open image in new tab'}
+                  >
+                    <ExternalLink size={14} />
+                    <span className="hidden sm:inline">
+                      {selectedCert.fileType === 'pdf' ? 'Open PDF' : 'Open Image'}
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCert(null)}
+                    className="px-4 py-1.5 rounded-full border border-borderSubtle text-xs sm:text-sm font-medium text-light hover:border-borderHover hover:bg-surface-2 transition-colors"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+
+              {/* Modal Body: Full PDF or Full Image */}
+              <div className="flex-1 overflow-auto bg-[#E5E9F0] flex items-center justify-center p-2 sm:p-4">
+                {selectedCert.fileType === 'pdf' ? (
+                  <iframe
+                    src={`${encodeURI(selectedCert.file)}#toolbar=1&view=FitH`}
+                    title={selectedCert.title}
+                    className="w-full h-[70vh] sm:h-[74vh] rounded-lg bg-white border-0 shadow-inner"
+                  />
+                ) : (
+                  <Image
+                    src={selectedCert.file}
+                    alt={selectedCert.title}
+                    width={1400}
+                    height={1000}
+                    unoptimized
+                    className="max-w-full max-h-[74vh] w-auto h-auto object-contain rounded-lg shadow-md bg-white"
+                  />
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
