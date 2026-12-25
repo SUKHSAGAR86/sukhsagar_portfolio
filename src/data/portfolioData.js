@@ -264,6 +264,47 @@ export const skillCategories = [
   },
 ];
 
+export const skillsList = [
+  // Frontend & Core Web
+  { name: 'React.js', category: 'Frontend', image: '/images/skills/react.svg' },
+  { name: 'Next.js', category: 'Frontend', image: '/images/skills/nextjs.svg', invertDark: true },
+  { name: 'JavaScript (ES6)', category: 'Frontend', image: '/images/skills/javascript.svg' },
+  { name: 'HTML5', category: 'Frontend', image: '/images/skills/html5.svg' },
+  { name: 'CSS3', category: 'Frontend', image: '/images/skills/css3.svg' },
+  { name: 'Tailwind CSS', category: 'Frontend', image: '/images/skills/tailwindcss.svg' },
+  { name: 'Bootstrap', category: 'Frontend', image: '/images/skills/bootstrap.svg' },
+  { name: 'Material UI', category: 'Frontend', image: '/images/skills/materialui.svg' },
+  { name: 'Ajax', category: 'Frontend', image: '/images/skills/ajax.svg' },
+  { name: 'Responsive Web Design', category: 'Frontend', image: '/images/skills/responsive.svg' },
+
+  // Backend & APIs
+  { name: 'Node.js', category: 'Backend', image: '/images/skills/nodejs.svg' },
+  { name: 'Express.js', category: 'Backend', image: '/images/skills/express.svg', invertDark: true },
+  { name: 'RESTful APIs', category: 'Backend', image: '/images/skills/rest-api.svg' },
+  { name: 'JSON', category: 'Backend', image: '/images/skills/json.svg' },
+  { name: 'API Integration', category: 'Backend', image: '/images/skills/api-integration.svg' },
+
+  // Security & Authentication
+  { name: 'JWT Authentication', category: 'Security', image: '/images/skills/jwt.svg' },
+  { name: 'SHA-256 Hashing', category: 'Security', image: '/images/skills/sha256.svg' },
+  { name: 'RBAC', category: 'Security', note: 'Role-Based Access Control', image: '/images/skills/rbac.svg' },
+
+  // Database & SQL
+  { name: 'SQL', category: 'Database', image: '/images/skills/sql.svg' },
+  { name: 'MSSQL', category: 'Database', image: '/images/skills/mssql.svg' },
+  { name: 'MySQL', category: 'Database', image: '/images/skills/mysql.svg' },
+  { name: 'PostgreSQL', category: 'Database', image: '/images/skills/postgresql.svg' },
+  { name: 'MongoDB', category: 'Database', note: 'Working knowledge', image: '/images/skills/mongodb.svg' },
+  { name: 'Stored Procedures', category: 'Database', image: '/images/skills/stored-procedures.svg' },
+
+  // Tools & AI Integration
+  { name: 'Git', category: 'Tools & AI', image: '/images/skills/git.svg' },
+  { name: 'GitHub', category: 'Tools & AI', image: '/images/skills/github.svg', invertDark: true },
+  { name: 'Postman', category: 'Tools & AI', image: '/images/skills/postman.svg' },
+  { name: 'AI Integration', category: 'Tools & AI', image: '/images/skills/ai-integration.svg' },
+  { name: 'OpenAI API', category: 'Tools & AI', note: 'Tool Calling', image: '/images/skills/openai.svg', invertDark: true },
+];
+
 export const educationData = [
   {
     id: 'mca',
