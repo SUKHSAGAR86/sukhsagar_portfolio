@@ -312,6 +312,7 @@ export const educationData = [
     institution: 'Pt. Ravishankar Shukla University, Raipur',
     location: 'Raipur, Chhattisgarh, India',
     period: '2022 – 2024',
+    logo: '/images/universities/prsu.png',
     details: 'Advanced computer science degree covering Software Engineering, Advanced DBMS, Data Structures & Algorithms, Network Security, and Enterprise Web Technologies.',
   },
   {
@@ -320,6 +321,7 @@ export const educationData = [
     institution: 'Atal Bihari Vajpayee Vishwavidyalaya, Bilaspur',
     location: 'Bilaspur, Chhattisgarh, India',
     period: '2019 – 2022',
+    logo: '/images/universities/abvv.png',
     details: 'Comprehensive foundations in Computer Science, Database Management Systems, C/C++ programming, Web Development, and Computer Architecture.',
   },
   {
@@ -328,6 +330,7 @@ export const educationData = [
     institution: 'Samadhan College, Bemetara (NCVT)',
     location: 'Bemetara, Chhattisgarh, India',
     period: '2018 – 2019',
+    logo: '/images/universities/samadhan.png',
     details: 'Practical training in computer hardware, software installations, database operations, operating systems, and basic programming fundamentals.',
   },
 ];

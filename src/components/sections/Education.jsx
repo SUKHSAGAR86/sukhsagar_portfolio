@@ -34,8 +34,8 @@
 
 //             <div className="flex flex-col gap-6">
 //               {educationData.map((edu, idx) => (
-//                 <motion.div 
-//                   key={edu.id} 
+//                 <motion.div
+//                   key={edu.id}
 //                   initial={{ opacity: 0, y: 15 }}
 //                   whileInView={{ opacity: 1, y: 0 }}
 //                   viewport={{ once: true }}
@@ -50,11 +50,11 @@
 //                   <h4 className="font-headline text-xl font-bold text-light mb-1.5 leading-snug">
 //                     {edu.degree}
 //                   </h4>
-                  
+
 //                   <div className="text-sm font-semibold text-light-dim mb-1">
 //                     {edu.institution}
 //                   </div>
-                  
+
 //                   <div className="flex items-center gap-1.5 font-mono text-xs text-muted mb-4">
 //                     <MapPin size={13} />
 //                     <span>{edu.location}</span>
@@ -71,7 +71,7 @@
 //           </div>
 
 //           {/* Right Column: Certifications */}
-          
+
 //         </div>
 //         <div className="flex flex-col">
 //             <div className="flex items-center gap-3 mb-8 pb-4 border-b border-borderSubtle">
@@ -81,8 +81,8 @@
 
 //             <div className="flex flex-col gap-6">
 //               {certificationsData.map((cert, idx) => (
-//                 <motion.div 
-//                   key={cert.id} 
+//                 <motion.div
+//                   key={cert.id}
 //                   initial={{ opacity: 0, y: 15 }}
 //                   whileInView={{ opacity: 1, y: 0 }}
 //                   viewport={{ once: true }}
@@ -116,33 +116,37 @@
 //   );
 // }
 
+"use client";
 
-
-
-'use client';
-
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
-import { educationData, certificationsData } from '@/data/portfolioData';
-import { GraduationCap, BadgeCheck, Calendar, MapPin, Sparkles, ExternalLink } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { educationData, certificationsData } from "@/data/portfolioData";
+import {
+  GraduationCap,
+  BadgeCheck,
+  Calendar,
+  MapPin,
+  Sparkles,
+  ExternalLink,
+} from "lucide-react";
 
 export default function Education() {
   const [selectedCert, setSelectedCert] = useState(null);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedCert(null);
+      if (e.key === "Escape") setSelectedCert(null);
     };
 
     if (selectedCert) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
     }
 
     return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedCert]);
 
@@ -172,7 +176,8 @@ export default function Education() {
             </span>
           </h2>
           <p className="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
-            Postgraduate computer applications degree combined with specialized professional training in React.js and Prompt Engineering.
+            Postgraduate computer applications degree combined with specialized
+            professional training in React.js and Prompt Engineering.
           </p>
         </motion.div>
 
@@ -187,7 +192,7 @@ export default function Education() {
                 Formal Academic Qualifications
               </h3>
               <span className="ml-auto font-mono text-xs text-accent bg-accent/15 px-2.5 py-1 rounded-full">
-                {String(educationData.length).padStart(2, '0')}
+                {String(educationData.length).padStart(2, "0")}
               </span>
             </div>
 
@@ -207,27 +212,59 @@ export default function Education() {
                     <span className="h-2 w-2 rounded-full bg-accent" />
                   </span>
 
-                  <div className="relative overflow-hidden bg-gradient-to-br from-surface-1 to-surface-1/60 border border-borderSubtle border-l-4 border-l-accent rounded-2xl p-6 sm:p-8 hover:border-borderHover hover:border-l-accent hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
+                  <div className="relative overflow-hidden bg-gradient-to-br from-surface-1 to-surface-1/60 border border-borderSubtle border-l-4 border-l-accent rounded-2xl p-5 sm:p-8 hover:border-borderHover hover:border-l-accent hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
                     {/* Corner glow */}
                     <div className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-accent/10 blur-2xl group-hover:bg-accent/20 transition-colors" />
 
                     <div className="relative">
-                      <div className="inline-flex items-center gap-1.5 font-mono text-xs text-accent bg-accent/15 border border-accent/20 px-3 py-1 rounded-full mb-4">
-                        <Calendar size={13} />
-                        <span>{edu.period}</span>
-                      </div>
+                      <div className="flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-4 mb-4">
+                        {/* Mobile: Logo left + Period right | Desktop: Logo left */}
+                        <div className="flex items-center justify-between gap-3 sm:block sm:shrink-0">
+                          {edu.logo && (
+                            <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white border border-borderSubtle p-1.5 shadow-sm shrink-0 overflow-hidden flex items-center justify-center">
+                              <Image
+                                src={edu.logo}
+                                alt={`${edu.institution} logo`}
+                                width={64}
+                                height={64}
+                                unoptimized
+                                className="w-full h-full object-contain"
+                              />
+                            </div>
+                          )}
 
-                      <h4 className="font-headline text-xl font-bold text-light mb-1.5 leading-snug">
-                        {edu.degree}
-                      </h4>
+                          <div className="inline-flex sm:hidden shrink-0 items-center gap-1.5 font-mono text-xs text-accent bg-accent/15 border border-accent/20 px-3 py-1 rounded-full">
+                            <Calendar size={13} />
+                            <span>{edu.period}</span>
+                          </div>
+                        </div>
 
-                      <div className="text-sm font-semibold text-light-dim mb-2">
-                        {edu.institution}
-                      </div>
+                        <div className="flex w-full items-start justify-between gap-3 min-w-0">
+                          {/* Education Details */}
+                          <div className="min-w-0 flex-1">
+                            <h4 className="font-headline text-lg sm:text-xl font-bold text-light mb-1 leading-snug">
+                              {edu.degree}
+                            </h4>
 
-                      <div className="flex items-center gap-1.5 font-mono text-xs text-muted mb-4">
-                        <MapPin size={13} className="text-accent" />
-                        <span>{edu.location}</span>
+                            <div className="text-sm font-semibold text-light-dim mb-1.5">
+                              {edu.institution}
+                            </div>
+
+                            <div className="flex items-center gap-1.5 font-mono text-xs text-muted">
+                              <MapPin
+                                size={13}
+                                className="text-accent shrink-0"
+                              />
+                              <span>{edu.location}</span>
+                            </div>
+                          </div>
+
+                          {/* Desktop: Period on right */}
+                          <div className="hidden sm:inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-accent bg-accent/15 border border-accent/20 px-3 py-1 rounded-full">
+                            <Calendar size={13} />
+                            <span>{edu.period}</span>
+                          </div>
+                        </div>
                       </div>
 
                       {edu.details && (
@@ -252,11 +289,11 @@ export default function Education() {
                 Certifications
               </h3>
               <span className="ml-auto font-mono text-xs text-accent bg-accent/15 px-2.5 py-1 rounded-full">
-                {String(certificationsData.length).padStart(2, '0')}
+                {String(certificationsData.length).padStart(2, "0")}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
               {certificationsData.map((cert, idx) => (
                 <motion.button
                   key={cert.id}
@@ -283,7 +320,9 @@ export default function Education() {
                         />
                         <div className="absolute inset-0 bg-dark/0 group-hover:bg-dark/25 transition-colors duration-300 flex items-center justify-center">
                           <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-3.5 py-1.5 rounded-full bg-dark/85 text-light font-mono text-[0.7rem] font-medium backdrop-blur-sm shadow-lg">
-                            {cert.fileType === 'pdf' ? 'View PDF' : 'View Image'}
+                            {cert.fileType === "pdf"
+                              ? "View PDF"
+                              : "View Image"}
                           </span>
                         </div>
                       </>
@@ -295,11 +334,11 @@ export default function Education() {
                   </div>
 
                   {/* Certificate Details */}
-                  <div className="p-5 flex flex-col flex-grow justify-between gap-2 w-full">
-                    <h4 className="font-headline text-[0.98rem] font-bold text-light group-hover:text-accent transition-colors leading-snug">
+                  <div className="p-3.5 sm:p-5 flex flex-col flex-grow justify-between gap-1.5 sm:gap-2 w-full">
+                    <h4 className="font-headline text-xs sm:text-[0.98rem] font-bold text-light group-hover:text-accent transition-colors leading-snug">
                       {cert.title}
                     </h4>
-                    <span className="font-mono text-xs text-accent font-medium">
+                    <span className="font-mono text-[0.68rem] sm:text-xs text-accent font-medium">
                       {cert.date}
                     </span>
                   </div>
@@ -328,7 +367,7 @@ export default function Education() {
               initial={{ opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
               className="w-full max-w-4xl max-h-[90vh] bg-surface-1 border border-borderSubtle rounded-2xl overflow-hidden flex flex-col shadow-[0_25px_70px_rgba(0,0,0,0.75)]"
               onClick={(e) => e.stopPropagation()}
             >
@@ -341,11 +380,13 @@ export default function Education() {
                   <p className="text-xs sm:text-sm text-muted mt-0.5 truncate">
                     {[
                       selectedCert.issuer,
-                      selectedCert.credentialId ? `Credential ID: ${selectedCert.credentialId}` : null,
+                      selectedCert.credentialId
+                        ? `Credential ID: ${selectedCert.credentialId}`
+                        : null,
                       selectedCert.date,
                     ]
                       .filter(Boolean)
-                      .join(' · ')}
+                      .join(" · ")}
                   </p>
                 </div>
 
@@ -355,11 +396,17 @@ export default function Education() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-borderSubtle text-xs sm:text-sm font-medium text-light-dim hover:text-accent hover:border-borderHover hover:bg-surface-2 transition-colors"
-                    title={selectedCert.fileType === 'pdf' ? 'Open PDF in new tab' : 'Open image in new tab'}
+                    title={
+                      selectedCert.fileType === "pdf"
+                        ? "Open PDF in new tab"
+                        : "Open image in new tab"
+                    }
                   >
                     <ExternalLink size={14} />
                     <span className="hidden sm:inline">
-                      {selectedCert.fileType === 'pdf' ? 'Open PDF' : 'Open Image'}
+                      {selectedCert.fileType === "pdf"
+                        ? "Open PDF"
+                        : "Open Image"}
                     </span>
                   </a>
                   <button
@@ -374,7 +421,7 @@ export default function Education() {
 
               {/* Modal Body: Full PDF or Full Image */}
               <div className="flex-1 overflow-auto bg-[#E5E9F0] flex items-center justify-center p-2 sm:p-4">
-                {selectedCert.fileType === 'pdf' ? (
+                {selectedCert.fileType === "pdf" ? (
                   <iframe
                     src={`${encodeURI(selectedCert.file)}#toolbar=1&view=FitH`}
                     title={selectedCert.title}
